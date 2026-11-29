@@ -1,29 +1,11 @@
 # server/server.py
-
 import socket
 import threading
-
-
-from server.tcp_connection import (
-    Connection,
-    ConnectionContext
-)
-
-from server.udp_connection import (
-    UdpConnection
-)
-
-from server.udp_worker import (
-    udp_worker
-)
-
-from server.tcp_worker import (
-    tcp_worker
-)
-
-from server.server_context import (
-    ServerContext
-)
+from server.tcp_connection import Connection, ConnectionContext
+from server.udp_connection import UdpConnection
+from server.udp_worker import udp_worker
+from server.tcp_worker import tcp_worker
+from server.server_context import ServerContext
 
 
 # ============================================================
@@ -36,20 +18,16 @@ TCP_PORT = 8080
 UDP_HOST = "0.0.0.0"
 UDP_PORT = 8081
 
-
 # ============================================================
 # ЗАПУСК СЕРВЕРА
 # ============================================================
 
 def start_server():
-
     # Создаём TCP-сокет.
     tcpserver = socket.socket(
         socket.AF_INET,
         socket.SOCK_STREAM
     )
-
-
     # Устанавливаем адрес и порт для сервера.
     #
     # 0.0.0.0 означает, что сервер принимает подключения
@@ -58,16 +36,8 @@ def start_server():
         TCP_HOST,
         TCP_PORT
     )
-
-
-    tcpserver.bind(
-        server_address
-    )
-
-
+    tcpserver.bind(server_address)
     tcpserver.listen(1024)
-
-
     print(
         "Сервер запущен. "
         "Ожидание подключения..."

@@ -19,15 +19,11 @@ routes = {
 # Функция перенаправления команды
 def route_command(command, context):
     command_type = command.get("type")
-
     handler = routes.get(command_type)
-
     if handler is None:
         print(f"Неизвестный тип команды: {command_type}")
-
         return CommandResult(
             success=False,
             message=f"Неизвестный тип команды: {command_type}"
         )
-
     return handler(command, context)

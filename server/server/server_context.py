@@ -1,10 +1,7 @@
 # server/server_context.py
-
 import socket
 import threading
-
 from dataclasses import dataclass
-
 
 # Класс хранит общее состояние сервера.
 #
